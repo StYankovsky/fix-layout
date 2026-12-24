@@ -96,8 +96,8 @@ else
 fi
 
 if [[ "$PURGE_DEPS" -eq 1 ]]; then
-    echo "=== Удаление пакетов xclip и xdotool ==="
-    sudo apt purge -y xclip xdotool
+    echo "=== Удаление пакетов xclip, xdotool, wl-clipboard и ydotool ==="
+    sudo apt purge -y xclip xdotool wl-clipboard ydotool
     sudo apt autoremove -y
 fi
 
