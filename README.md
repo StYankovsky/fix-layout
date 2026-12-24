@@ -73,3 +73,29 @@ source ~/.bashrc
 
 - Для работы `ydotool` в Wayland-сессии после первой установки выйдите из системы и зайдите снова, чтобы применилось добавление пользователя в группу `input`.
 - Если в терминале сочетание `Ctrl+Alt+L` перехватывается системой, замените `"\e\C-l"` в `~/.bashrc` и `"l"` в вызове `send_combo("l", with_alt=True)` внутри `~/.local/bin/fix-layout.py` на свободную клавишу.
+
+## Синтаксис `HOTKEY_KEY` (модификаторы и сочетания)
+
+Формат записи отличается между GTK-окружениями (Cinnamon, MATE) и KDE Plasma:
+
+| Клавиша | Cinnamon / MATE (`dconf`) | KDE Plasma 5/6 (`kglobalshortcutsrc`) |
+| --- | --- | --- |
+| Ctrl | `<Primary>` или `<Control>` | `Ctrl` |
+| Alt | `<Alt>` | `Alt` |
+| Shift | `<Shift>` | `Shift` |
+| Win / Super | `<Super>` | `Meta` |
+
+### Схема записи нескольких клавиш
+
+- **Cinnamon и MATE:** модификаторы перечисляются подряд в угловых скобках без пробелов и `+`, сразу за ними идёт имя клавиши (keysym): `<Модификатор1><Модификатор2>клавиша`.
+  - Примеры: `Pause`, `<Shift>Pause`, `<Primary><Alt>l`, `<Super><Shift>space`.
+- **KDE Plasma 5/6:** модификаторы и клавиша соединяются знаком `+` без угловых скобок: `Модификатор1+Модификатор2+Клавиша`.
+  - Примеры: `Pause`, `Shift+Pause`, `Ctrl+Alt+L`, `Meta+Shift+Space`.
+
+~~~bash
+# Пример для Cinnamon / MATE
+HOTKEY_KEY='<Primary><Alt>l' ./install-fix-layout.sh
+
+# Пример для KDE Plasma 5/6
+HOTKEY_KEY='Ctrl+Alt+L' ./install-fix-layout.sh
+~~~
